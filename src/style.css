@@ -1,0 +1,57 @@
+:root{
+  --bg:#14151a; --bar:#1c1e25; --field:#272a33; --text:#e8e8ee; --muted:#8b8fa0;
+  --accent:#7c5cff; --r:10px; --font:'Segoe UI'; --fs:14px; --tabw:200px; --tabh:30px;
+}
+[data-theme=light]{--bg:#eef0f5;--bar:#ffffff;--field:#e6e9f0;--text:#1b1d26;--muted:#6b7082}
+[data-theme=midnight]{--bg:#000;--bar:#0a0a0d;--field:#17171c;--text:#f0f0f5;--muted:#7d8092}
+[data-compact=true]{--tabw:140px;--tabh:26px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:var(--fs) var(--font),sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:var(--r)}
+button:hover{background:var(--field)}
+input,select{font:inherit;color:var(--text);background:var(--field);border:1px solid transparent;border-radius:var(--r);padding:7px 12px;outline:0;width:100%}
+input:focus,select:focus{border-color:var(--accent)}
+#app{display:flex;flex-direction:column;height:100%}
+#titlebar{display:flex;align-items:flex-end;height:42px;background:var(--bg);padding:0 140px 0 8px;-webkit-app-region:drag}
+#tabs{display:flex;gap:2px;min-width:0;overflow:hidden}
+#tabs>*,#titlebar button{-webkit-app-region:no-drag}
+.tab{display:flex;align-items:center;gap:6px;width:var(--tabw);height:var(--tabh);padding:0 6px 0 10px;
+  border-radius:var(--r) var(--r) 0 0;color:var(--muted);cursor:pointer;margin-bottom:0;flex:0 1 var(--tabw);min-width:60px}
+.tab.active{background:var(--bar);color:var(--text);box-shadow:inset 0 2px 0 var(--accent)}
+.tab span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tab img{width:14px;height:14px}
+.tab .x{width:20px;height:20px;line-height:18px;padding:0;color:var(--muted)}
+#newtab{width:30px;height:30px;margin:0 0 0 4px;font-size:20px;align-self:center}
+#drag{flex:1;height:100%}
+#toolbar{display:flex;gap:4px;align-items:center;padding:6px 8px;background:var(--bar)}
+#toolbar button{width:32px;height:32px;font-size:18px}
+#url{flex:1;border-radius:calc(var(--r)*2);padding-left:16px}
+#star.on{color:var(--accent)}
+#bm{display:none;gap:6px;padding:3px 8px 6px;background:var(--bar);overflow:hidden}
+[data-bmbar=true] #bm{display:flex}
+#bm button{padding:3px 10px;font-size:.9em;color:var(--muted);white-space:nowrap}
+#content{position:relative;flex:1;min-height:0}
+#views,webview{position:absolute;inset:0;width:100%;height:100%}
+webview{display:none;background:#fff}
+webview.active{display:flex}
+#start{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+#start.show{display:flex}
+#start h1{font-size:72px;margin:0;letter-spacing:-3px;font-weight:700}
+#startForm{width:min(560px,86%)}
+#startInput{padding:14px 22px;font-size:1.15em;border-radius:40px;box-shadow:0 4px 24px rgba(0,0,0,.25)}
+#tiles{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;max-width:640px}
+.tile{width:92px;padding:12px 6px;text-align:center;font-size:.85em;background:var(--field);border-radius:calc(var(--r)*1.4);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile:hover{outline:2px solid var(--accent)}
+[data-bg=aurora] #start{background:radial-gradient(60% 50% at 20% 20%,color-mix(in srgb,var(--accent) 35%,transparent),transparent),radial-gradient(50% 50% at 85% 80%,color-mix(in srgb,var(--accent) 22%,#1fb6ff 20%),transparent),var(--bg)}
+[data-bg=grid] #start{background:linear-gradient(var(--field) 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,var(--field) 1px,transparent 1px) 0 0/32px 32px,var(--bg)}
+[data-bg=solid] #start{background:var(--bg)}
+#panel{position:fixed;top:42px;right:0;bottom:0;width:320px;background:var(--bar);padding:16px;overflow:auto;
+  display:flex;flex-direction:column;gap:14px;box-shadow:-8px 0 30px rgba(0,0,0,.35);z-index:10}
+#panel.hidden{display:none}
+#panel header{display:flex;justify-content:space-between;align-items:center}
+#panel label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:.9em}
+#panel label.row{flex-direction:row;align-items:center;color:var(--text)}
+#panel label.row input{width:auto}
+#panel input[type=color]{padding:2px;height:36px}
+#panel input[type=range]{padding:0;accent-color:var(--accent)}
+#reset{background:var(--field);padding:9px}

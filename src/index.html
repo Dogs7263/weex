@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Weex</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="titlebar">
+    <div id="tabs"></div>
+    <button id="newtab" title="Новая вкладка (Ctrl+T)">+</button>
+    <div id="drag"></div>
+  </div>
+  <div id="toolbar">
+    <button id="back" title="Назад">‹</button>
+    <button id="fwd" title="Вперёд">›</button>
+    <button id="reload" title="Обновить (F5)">⟳</button>
+    <button id="home" title="Домой">⌂</button>
+    <input id="url" placeholder="Введите адрес или запрос" spellcheck="false">
+    <button id="star" title="В закладки">☆</button>
+    <button id="settingsBtn" title="Настройки">⚙</button>
+  </div>
+  <div id="bm"></div>
+  <div id="content">
+    <div id="start">
+      <h1>Weex</h1>
+      <form id="startForm"><input id="startInput" placeholder="Найти в интернете" autofocus></form>
+      <div id="tiles"></div>
+    </div>
+    <div id="views"></div>
+  </div>
+</div>
+
+<aside id="panel" class="hidden">
+  <header><b>Настройки Weex</b><button id="closePanel">×</button></header>
+  <label>Тема
+    <select id="s-theme"><option value="dark">Тёмная</option><option value="light">Светлая</option><option value="midnight">Полночь (AMOLED)</option></select>
+  </label>
+  <label>Акцентный цвет <input type="color" id="s-accent"></label>
+  <label><div>Скругление: <span id="v-radius"></span> px</div><input type="range" id="s-radius" min="0" max="20"></label>
+  <label>Шрифт интерфейса
+    <select id="s-font"><option>Segoe UI</option><option>Verdana</option><option>Georgia</option><option>Consolas</option><option>Trebuchet MS</option></select>
+  </label>
+  <label><div>Размер интерфейса: <span id="v-size"></span> px</div><input type="range" id="s-size" min="12" max="17"></label>
+  <label>Фон стартовой страницы
+    <select id="s-bg"><option value="aurora">Аврора</option><option value="solid">Однотонный</option><option value="grid">Сетка</option></select>
+  </label>
+  <label>Поисковая система
+    <select id="s-engine"><option value="google">Google</option><option value="duckduckgo">DuckDuckGo</option><option value="yandex">Яндекс</option><option value="bing">Bing</option></select>
+  </label>
+  <label>Домашняя страница (пусто — стартовая)<input id="s-home" placeholder="https://..."></label>
+  <label class="row"><input type="checkbox" id="s-bmbar"> Панель закладок</label>
+  <label class="row"><input type="checkbox" id="s-compact"> Компактные вкладки</label>
+  <button id="reset">Сбросить настройки</button>
+</aside>
+<script src="app.js"></script>
+</body>
+</html>
